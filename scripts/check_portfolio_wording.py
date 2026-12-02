@@ -114,11 +114,11 @@ def main() -> None:
             "提到 MoveIt 必须同时写「跑通」与「仿真示例 / 非真机」，不许升级成开发或真机"
         )
 
-    # 结构：5 个项目卡（2026-11 起多了 typing-trainer）、div 配平
+    # 结构：6 个项目卡（2026-12 起多了 aigc-dataset-pipeline）、div 配平
     articles = len(re.findall(r"<article class=\"proj\"", html))
     div_open = html.count("<div")
     div_close = html.count("</div>")
-    structure_ok = articles == 5 and div_open == div_close
+    structure_ok = articles == 6 and div_open == div_close
 
     print(f"检查：{path}")
     print(f"可见文案 {len(text)} 字符 · 项目卡 {articles} 个 · div {div_open}/{div_close}")
@@ -131,7 +131,7 @@ def main() -> None:
         for w in missing:
             print("  -", w)
     if not structure_ok:
-        print("\n❌ 结构异常：项目卡应为 5 个、div 需配平")
+        print("\n❌ 结构异常：项目卡应为 6 个、div 需配平")
     if boundary_errors:
         print("\n❌ 机器人本体口径划界不全：")
         for e in boundary_errors:
