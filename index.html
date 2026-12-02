@@ -748,6 +748,73 @@ footer span{margin-left:auto}
       </div>
     </article>
 
+    <!-- ============ 项目 06 ============ -->
+    <article class="proj" id="p6">
+      <div class="proj-head">
+        <div class="idx">06</div>
+        <div>
+          <div class="badges">
+            <span class="bd">个人项目</span>
+            <span class="bd">2026.11</span>
+            <span class="bd">独立开发</span>
+            <span class="bd done">开源</span>
+          </div>
+          <h3>文生图数据集管线：生成 → 质检 → 去重 → 导出</h3>
+          <div class="brief">
+            <div class="br">
+              <span class="bk">解决什么问题</span>
+              <p class="bt">生图模型的训练数据不是「攒一堆图」就行：同一句提示词跑十次，可能有三张是同一个画面；正常出图里还混着糊的、纯色的、尺寸不够的。这些直接进训练集等于拿噪声喂模型，而且<b>不报错</b>——只能靠漏斗数字看出来。</p>
+            </div>
+            <div class="br">
+              <span class="bk">我负责的部分</span>
+              <p class="bt"><b>独立开发</b>：生成端适配器（离线素材库 / OpenAI 兼容接口）、七条质检规则与阈值标定、pHash 两级去重、三个导出出口（JSONL / CSV / Excel）、漏斗报告与对账清单，以及 12 条不联网单测。</p>
+            </div>
+            <div class="br">
+              <span class="bk">实际应用效果</span>
+              <p class="bt">15 张输入（含故意注入的模糊 / 纯色 / 尺寸不足 / 近重复样本）→ 质检留 9 → 去重后入库 6，注入的坏样本<b>全部拦住、正常图 0 误杀</b>。阈值不是拍的：实测正常图模糊度最低 143、注入的糊图 3.9 / 4.3，中间空两个数量级，阈值定在 55 留了 2.6 倍余量。12 条单测 2 秒跑完，只依赖 Pillow + numpy。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mrow">
+        <div class="mcell"><div class="v">15 → 9 → 6</div><div class="k">输入 → 质检通过 → 去重入库</div></div>
+        <div class="mcell"><div class="v">7 <s>条</s></div><div class="k">质检规则，每条都给实际值与阈值</div></div>
+        <div class="mcell"><div class="v">6 <s>张</s></div><div class="k">被拒样本，命中 8 条规则；正常图 0 误杀</div></div>
+        <div class="mcell"><div class="v">12 <s>条</s></div><div class="k">不联网单测，2 秒跑完</div></div>
+      </div>
+
+      <details>
+        <summary><span class="chev">▸</span>展开：三个设计决策与两处边界</summary>
+        <div class="detail">
+          <div class="dblock">
+            <h5>三个设计决策</h5>
+            <ul>
+              <li><b>阈值靠实测标定，不靠感觉</b>：先跑 <code>threshold_probe</code> 把每张图的指标打出来看分位——正常图最低 143、糊图 3.9 / 4.3，中间空两个数量级，阈值定在 55 留了 2.6 倍余量。宁可放过轻微失焦，也不误杀浅景深的正常图。</li>
+              <li><b>重复组里留哪张有讲究</b>：优先留非派生样本，再比像素数，最后比文件体积。不这么排，「缩放一圈再拉回来」的那张会因为重编码后体积更大而被留下，反而把原图删了。</li>
+              <li><b>不引重依赖</b>：pHash 的 DCT 用 numpy 自己乘，Laplacian 用切片移位实现，整条质检 + 去重只依赖 Pillow + numpy——少两个依赖，CI 和换机都省事。</li>
+            </ul>
+          </div>
+          <div class="dblock">
+            <h5>明确不做的两件事</h5>
+            <p>语义对齐没做：只保证「图 ↔ 提示词」的记录关系没错（来自 manifest），判断不了图和提示词内容是否一致——那得接视觉模型打分，成本高且不稳定，所以没把它包装成自动指标。pHash 对裁剪、翻转不鲁棒，同一张图裁一圈指纹就变了；去重也是 O(n²)，到十万张级别得先按尺寸和均值分桶。</p>
+            <p class="evid">导出时每张图带 <code>source</code> 与 <code>license</code> 一起进 JSONL，交付时这份记录就是数据卡：能回答「这批图哪来的、能不能商用、哪几张要单独确认」。</p>
+          </div>
+        </div>
+      </details>
+
+      <p class="codes">
+        <span class="ck">代码</span>
+        <a href="https://github.com/dijundev/aigc-dataset-pipeline" target="_blank" rel="noopener">GitHub · aigc-dataset-pipeline ↗</a>
+        <span class="note">样例素材不进仓库；不调模型也能跑完整链路</span>
+      </p>
+
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">Pillow</span><span class="tag">numpy</span>
+        <span class="tag">openpyxl</span><span class="tag">pytest</span>
+      </div>
+    </article>
+
     <!-- AI coding 小条 -->
     <div class="mini">
       <div class="ico">
@@ -803,8 +870,8 @@ footer span{margin-left:auto}
     <div class="tl">
       <div class="row key">
         <div class="when">2026.10 – 2026.11</div>
-        <div class="what">个人项目：巡检机器人任务执行仿真平台 / Agent 安全评测靶场 / 多模态提取</div>
-        <div class="desc">前者把自然语言变成可校验、能恢复的动作序列；中间那个把「不可信输入不进执行路径」从 SQL 扩展到 Agent 的工具调用链；后者解决「模型说得通但读错了」怎么查出来。</div>
+        <div class="what">个人项目：巡检机器人任务执行仿真平台 / Agent 安全评测靶场 / 多模态提取 / 文生图数据集管线</div>
+        <div class="desc">分别解决四件事：把自然语言变成可校验、能恢复的动作序列；把「不可信输入不进执行路径」从 SQL 扩展到 Agent 的工具调用链；「模型说得通但读错了」怎么查出来；训练数据里那些「不报错的脏样本」怎么在进模型之前筛掉。</div>
       </div>
       <div class="row">
         <div class="when">2026.04 – 2026.07</div>
