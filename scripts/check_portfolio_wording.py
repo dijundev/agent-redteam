@@ -64,8 +64,8 @@ GROUPS = {
 # 给 HR 的材料必须包含的事实口径（与简历一致）
 REQUIRED = [
     "2 年开发经验", "2024.06", "全日制本科", "计算机科学与技术",
-    "5 人团队", "核心开发", "巡检机器人", "仿真", "深圳", "19295745865",
-    "liudijunfo@foxmail.com",
+    # 2026-11-27：作品集不再写手机号与个人邮箱，统一用匿名邮箱联系
+    "5 人团队", "巡检机器人", "仿真", "深圳", "contact@g0v.info",
     # 11-11 合并版简历同步过来的能力关键词
     "上位机", "调度", "ROS 2",
 ]
@@ -114,11 +114,11 @@ def main() -> None:
             "提到 MoveIt 必须同时写「跑通」与「仿真示例 / 非真机」，不许升级成开发或真机"
         )
 
-    # 结构：4 个项目卡、div 配平
+    # 结构：5 个项目卡（2026-11 起多了 typing-trainer）、div 配平
     articles = len(re.findall(r"<article class=\"proj\"", html))
     div_open = html.count("<div")
     div_close = html.count("</div>")
-    structure_ok = articles == 4 and div_open == div_close
+    structure_ok = articles == 5 and div_open == div_close
 
     print(f"检查：{path}")
     print(f"可见文案 {len(text)} 字符 · 项目卡 {articles} 个 · div {div_open}/{div_close}")
@@ -131,7 +131,7 @@ def main() -> None:
         for w in missing:
             print("  -", w)
     if not structure_ok:
-        print("\n❌ 结构异常：项目卡应为 4 个、div 需配平")
+        print("\n❌ 结构异常：项目卡应为 5 个、div 需配平")
     if boundary_errors:
         print("\n❌ 机器人本体口径划界不全：")
         for e in boundary_errors:
