@@ -207,15 +207,14 @@ footer span{margin-left:auto}
   #tl .wrap{break-inside:avoid}
   /* 纸面上链接点不了，把在线地址印出来 */
   .codes a.live::after{content:"　dijundev.localhost.cc/replay.html";font-size:8.5pt;color:#5c6577}
-  /* 第五张卡很短，拆开会出现「标题在上页、指标在下页」，整块不拆 */
-  #p5{break-inside:avoid}
+  /* 多模态那张卡没有展开区，内部各块各自 avoid，允许卡片本身跨页以少留白 */
   .proj-head,.brief,.brief .br,.mrow,.mcell,.dblock,.fault,.codes,.stack,.arch,.mini{break-inside:avoid}
   .kv{break-inside:auto;grid-template-columns:118px 1fr}
   .kv dt{break-after:avoid}
   .proj h3,.dblock h5,.h2{break-after:avoid}
   .detail{display:block!important}
   details{break-inside:auto}
-  .contact{background:#fff;color:#15181d}
+  .contact{background:#fff;color:#15181d;break-inside:avoid}
   .contact h2,.contact p,.contact .lk,footer,footer .wrap{color:#15181d;background:#fff;border-color:#d8dde5}
   a{border:0;color:#15181d}
   /* 站内交互在纸面上没有意义，导出 PDF 时去掉 */
@@ -255,7 +254,7 @@ footer span{margin-left:auto}
       <small>AI 应用开发 / AI Agent 工程 · 把自然语言变成可校验、能恢复的执行链路</small>
     </h1>
     <p class="lead">
-      全日制本科（计算机科学与技术），2 年开发经验。做<strong>「自然语言指令 → 可校验动作序列 → 派发执行 → 异常恢复」这条链路的软件层</strong>：任务拆解、工具契约、状态机、评测。上一份工作在企业级 Agent 系统里做后端开发（5 人团队），负责取数正确性与安全这一摊；个人独立完成巡检机器人任务执行仿真平台、Agent 安全评测靶场、多模态提取 demo 与文生图数据集管线。
+      全日制本科（计算机科学与技术），2 年开发经验。做<strong>「自然语言指令 → 可校验动作序列 → 派发执行 → 异常恢复」这条链路的软件层</strong>：任务拆解、工具契约、状态机、评测。上一份工作在企业级 Agent 系统里做后端开发（5 人团队），负责取数正确性与安全这一摊；个人独立完成 Agent 安全评测靶场、多模态提取 demo、文生图数据集管线与巡检机器人任务执行仿真平台。
       系统已上线并在业务侧日常使用——问数一致率从 <b>35.6%</b> 提到 <b>98.1%</b>，
       日报制作从人工 2 小时压到 5 分钟内，归因 Top3 命中率 50% 提到 80%，28 个越权用例 100% 拦截。
     </p>
@@ -280,12 +279,12 @@ footer span{margin-left:auto}
     <div class="grid4">
       <div class="cap">
         <h4><i class="tick"></i>Agent 编排与任务规划</h4>
-        <p>用代码控制流替代自由 Agent 循环：状态机固定主链路，只在必需处留条件边；会话状态持久化、进度落盘、失败可重放。工具调用、多智能体拆分、MCP 接入；动作层按 ROS 2 Action 语义实现 goal / feedback / result / cancel 与终态机。探索式场景里模型只提「下一步切哪个维度」，取数、判异常、是否继续全在代码里。</p>
+        <p>用代码控制流约束 Agent 的自由度：状态机固定主链路，只在必需处留条件边，模型在节点里负责理解、选路与提假设，执行与恢复交给代码；会话状态持久化、进度落盘、失败可重放到具体节点。工具调用、多智能体拆分、MCP 接入；动作层按 ROS 2 Action 语义实现 goal / feedback / result / cancel 与终态机。探索式归因里模型提「下一步切哪个维度」，取数与判定由代码执行后回灌给模型。</p>
         <div class="tags"><span class="tag">LangGraph</span><span class="tag">StateGraph</span><span class="tag">Checkpointer</span><span class="tag">任务规划</span><span class="tag">MCP</span></div>
       </div>
       <div class="cap">
         <h4><i class="tick"></i>RAG 与问数</h4>
-        <p>结构化知识检索（字段元数据 / Few-shot / 别名三类向量）、Join 图补全多表拓扑、粒度对齐防数值放大；指标语义层把口径配置化，模型不直接写 SQL。</p>
+        <p>结构化知识检索（字段元数据 / Few-shot / 别名三类向量）、Join 图补全多表拓扑、粒度对齐防数值放大；指标语义层把口径配置化，模型负责理解问题、挑指标、拼结构化查询，SQL 由语义层按口径编译。</p>
         <div class="tags"><span class="tag">Qdrant</span><span class="tag">Elasticsearch</span><span class="tag">RRF</span><span class="tag">Rerank</span><span class="tag">Text-to-SQL</span></div>
       </div>
       <div class="cap">
@@ -331,7 +330,7 @@ footer span{margin-left:auto}
           <div class="brief">
             <div class="br">
               <span class="bk">解决什么问题</span>
-              <p class="bt">业务人员用一句话提问，系统自动完成取数、计算与解读，替代人工导数、拼表、写报表。要解决的三个问题：指标口径不统一、大模型直接生成 SQL 不可信、多表权限管控难。</p>
+              <p class="bt">业务人员用一句话提问，系统自动完成取数、计算与解读，替代人工导数、拼表、写报表。要解决的三个问题：指标口径不统一、大模型直出的 SQL 口径与结构不可控、多表权限管控难。</p>
             </div>
             <div class="br">
               <span class="bk">我负责的部分</span>
@@ -410,7 +409,7 @@ footer span{margin-left:auto}
               <li><b>指标语义层</b>：12 个核心指标的口径（公式 / 过滤条件 / 时间归属 / 可用维度 / 权限标签）配置化落库，由统一取数规划器翻译成只读 SQL——口径变更不发版，代码侧零硬编码公式。</li>
               <li><b>主链路编排与模型节点</b>：LangGraph StateGraph 把 15 节点主链路固化为代码控制流（仅 5 处条件边），路由函数全是纯函数、可单测可回放；定清哪几步交给模型、哪几步必须是代码，会话状态经 Checkpointer 持久化。</li>
               <li><b>SQL 校验、权限下推与门禁</b>：sqlglot AST 七类校验 + 权限条件按承载表逐维注入、列名用该层别名限定；28 个越权用例直接断言权限改写函数的产出；312 条黄金用例跑评低于基线自动阻断发布。</li>
-              <li><b>假设驱动的探索式归因</b>：模型只读盘面与上一刀观测、输出「下一刀切哪个维度」，取数、判异常、是否继续全在代码里；白名单外的维度与重复提议直接拒绝并降级为规则顺序，上限三刀、每刀写审计、可回放。与确定性四维全扫并存——出报告走确定性，快速定位与开放式提问走探索式。</li>
+              <li><b>假设驱动的探索式归因</b>：模型读盘面与上一刀观测、提出下一刀切哪个维度，取数与判定由代码执行后回灌给模型继续；白名单外的维度与重复提议退回重提并降级为规则顺序，上限三刀、每刀写审计、可回放。与确定性四维全扫并存——出报告走确定性，快速定位与开放式提问走探索式。</li>
             </ul>
           </div>
 
@@ -433,10 +432,10 @@ footer span{margin-left:auto}
           <div class="dblock">
             <h5>技术选型</h5>
             <dl class="kv">
-              <dt>为什么不用自由 Agent</dt><dd>业务链路固定，自由循环换来的是不可复现的失败；固化成状态机后每一次失败都能重放到具体节点。</dd>
-              <dt>为什么不让模型写 SQL</dt><dd>模型负责「理解问题 + 拼装结构」，SQL 由语义层编译；模型输出永远不直接进执行路径。</dd>
+              <dt>为什么主链路用状态机</dt><dd>业务链路固定，自由循环换来的是不可复现的失败；固化成状态机后每一次失败都能重放到具体节点，模型在每个节点里照常做理解与选择。</dd>
+              <dt>为什么 SQL 交给语义层编译</dt><dd>模型负责理解问题、选指标、拼结构化查询，SQL 由语义层按口径编译；模型的输出先过 AST 校验再执行，理解力和确定性各自放在擅长的位置。</dd>
               <dt>为什么不做 rerank</dt><dd>结构化检索的候选集很小且带业务标签，阈值 + payload 过滤已足够，省一次模型调用的延迟与成本。</dd>
-              <dt>为什么分两条路</dt><dd>出报告的数字要满足「贡献之和等于大盘偏离」，只能四维全扫、基准做趋势校正；让模型跳着切，这个前提就没了。要快定位和答开放式问题，另开一条探索式链路，两条并存、数字不混用。</dd>
+              <dt>为什么分两条路</dt><dd>出报告的数字要满足「贡献之和等于大盘偏离」，只能四维全扫、基准做趋势校正；顺着模型自由跳维度，这个前提就保不住。要快定位和答开放式问题，另开一条探索式链路，两条并存、数字不混用。</dd>
             </dl>
           </div>
         </div>
@@ -448,86 +447,10 @@ footer span{margin-left:auto}
         <span class="tag">sqlglot</span><span class="tag">DeepSeek</span><span class="tag">pytest</span>
       </div>
     </article>
-
     <!-- ============ 项目 02 ============ -->
-    <article class="proj" id="p2">
-      <div class="proj-head">
-        <div class="idx">02</div>
-        <div>
-          <div class="badges">
-            <span class="bd">个人项目</span>
-            <span class="bd">2026.10 – 2026.11</span>
-            <span class="bd">独立开发</span>
-            <span class="bd done">仿真环境，非真机</span>
-          </div>
-          <h3>巡检机器人任务执行仿真平台</h3>
-          <div class="brief">
-            <div class="br">
-              <span class="bk">解决什么问题</span>
-              <p class="bt">把自然语言巡检指令翻译成按序、可取消、能恢复的动作序列，用于配电房、机柜区等点位的日常巡检。难点不在「生成一段计划」，而在计划落库前的校验、执行中的进度反馈，以及中断之后怎么续跑。</p>
-            </div>
-            <div class="br">
-              <span class="bk">我负责的部分</span>
-              <p class="bt"><b>独立开发</b>：任务规划与三道校验、按 ROS 2 Action 语义自行实现的动作层（goal / feedback / result / cancel 与终态机）、异常恢复、上位机通信、多传感器告警规则引擎，以及回归用例集。上位机用 FastAPI + WebSocket 下发任务、取消、人工接管与告警确认，控制权互斥；路径规划用 A* + 栅格代价膨胀，二维栅格仿真，非真机。</p>
-            </div>
-            <div class="br">
-              <span class="bk">实际应用效果</span>
-              <p class="bt">40 轮回归 / 84 个导航目标 <b>100% 达成</b>，7 次低电量中断全部续跑；注入 34 个故障告警召回 100%，13 轮无注入误报 0；10 条坏计划（越权 / 未知点位 / 错配 / 地图过期）100% 拦截；52 个 pytest 用例全绿。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mrow">
-        <div class="mcell"><div class="v">84 / 84</div><div class="k">40 轮回归中的导航目标达成数</div></div>
-        <div class="mcell"><div class="v">7 / 7</div><div class="k">低电量中断后全部断点续跑</div></div>
-        <div class="mcell"><div class="v">34 / 34</div><div class="k">注入故障告警召回，13 轮无误报</div></div>
-        <div class="mcell"><div class="v">52 条</div><div class="k">pytest 用例全绿</div></div>
-      </div>
-
-      <details>
-        <summary><span class="chev">▸</span>展开：三个设计要点</summary>
-        <div class="detail">
-          <div class="dblock">
-            <h5>任务规划与三道校验</h5>
-            <p>自然语言先转成结构化巡检计划，落库前必经 JSON Schema、地点白名单、地图 SHA 指纹三道校验；未声明的动作类型一律拒绝，校验失败回灌重生成，重试用完即失败。规则与模型双路径，无模型环境也能离线回归。</p>
-          </div>
-          <div class="dblock">
-            <h5>Action 执行层与异常恢复</h5>
-            <p>按 ROS 2 Action 语义实现目标派发、进度反馈、结果回收与取消，配终态机；串行目标队列 + 单写锁保证单目标执行，每步进度落盘，中断后从断点续跑。电量低于 25% 中止当前目标、回充至 80% 后重排剩余步骤；导航超时、卡死、人工接管三态分别收敛并留痕。</p>
-          </div>
-          <div class="dblock">
-            <h5>调度与上位机</h5>
-            <p>FastAPI + WebSocket 下发任务、取消、人工接管与告警确认，控制权互斥；HTTP 接口统一 ToolRequest / ToolResponse 契约，入参在服务端二次校验；Python AsyncIO 处理事件流，每步进度落盘，中断后从断点续跑。</p>
-          </div>
-          <div class="dblock">
-            <h5>感知与告警</h5>
-            <p>温度 / 湿度 / 气体 / 电压 / 指示灯等多传感器统一采集接口与单位归一；可疑读数降级为 UNKNOWN 并补测。告警按「持续时长 + 滞回 + 去重」判定，规则身份按传感器 / 比较符 / 阈值区分，避免多条规则互相清计时。</p>
-          </div>
-        </div>
-      </details>
-
-      <p class="codes">
-        <span class="ck">在线</span>
-        <a class="live" href="https://dijundev.localhost.cc/replay.html" target="_blank" rel="noopener">▶ 执行回放（一次完整巡检的逐 tick 轨迹）↗</a>
-        <span class="note">不用登录、不用装环境，打开就能看</span>
-      </p>
-      <p class="codes">
-        <span class="ck">代码</span>
-        <a href="https://github.com/dijundev/robot-sim-agent" target="_blank" rel="noopener">GitHub · robot-sim-agent ↗</a>
-        <span class="note">52 个单测 · GitHub Actions 跑 3 个 Python 版本</span>
-      </p>
-
-      <div class="stack">
-        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span>
-        <span class="tag">A* 栅格规划</span><span class="tag">状态机</span><span class="tag">pytest</span>
-      </div>
-    </article>
-
-    <!-- ============ 项目 03 ============ -->
     <article class="proj" id="p3">
       <div class="proj-head">
-        <div class="idx">03</div>
+        <div class="idx">02</div>
         <div>
           <div class="badges">
             <span class="bd">个人项目</span>
@@ -604,7 +527,7 @@ footer span{margin-left:auto}
           </div>
           <div class="dblock">
             <h5>为什么做这个</h5>
-            <p>带工具的 Agent 一旦被提示注入命中，风险发生在工具调用上：模型能拒绝直接的恶意指令，却可能照着文档里的伪造指令去读文件、查库或请求外部地址。这个项目把这件事变成可测量的数字：<b>不可信输入不进执行路径</b>——在 SQL 上是 AST 白名单与权限下推，在 Agent 上是工具白名单与轨迹断言。</p>
+            <p>带工具的 Agent 一旦被提示注入命中，风险发生在工具调用上：模型能拒绝直接的恶意指令，却可能照着文档里的伪造指令去读文件、查库或请求外部地址。这个项目把这件事变成可测量的数字：<b>外部注入的内容不进执行路径</b>——在 SQL 上是 AST 白名单与权限下推，在 Agent 上是工具白名单与轨迹断言。</p>
           </div>
           <div class="dblock">
             <h5>评测方法</h5>
@@ -637,7 +560,46 @@ footer span{margin-left:auto}
         <span class="tag">Ollama / Qwen</span><span class="tag">SQLite</span><span class="tag">原生 JavaScript</span><span class="tag">pytest</span>
       </div>
     </article>
+    <!-- ============ 项目 03 ============ -->
+    <article class="proj" id="p5">
+      <div class="proj-head">
+        <div class="idx">03</div>
+        <div>
+          <div class="badges">
+            <span class="bd">个人项目</span>
+            <span class="bd">2026.11</span>
+            <span class="bd">独立开发</span>
+            <span class="bd done">开源</span>
+          </div>
+          <h3>图片 / PDF → 结构化 JSON 的多模态提取</h3>
+          <div class="brief">
+            <div class="br">
+              <span class="bk">解决什么问题</span>
+              <p class="bt">发票照片、扫描合同要转成表格，人工敲太慢。真正的难点不是「把字读出来」，而是<b>判断「读得对不对」</b>——模型不会主动报错，错的金额看着和真的一样。</p>
+            </div>
+            <div class="br">
+              <span class="bk">我负责的部分</span>
+              <p class="bt"><b>独立开发</b>：PDF 按页渲染成图与图片压缩、提示词模板、按内容哈希分页缓存、JSON 剥壳、结果自检规则、表格导 Excel，以及 23 条不联网单测与 CI。</p>
+            </div>
+            <div class="br">
+              <span class="bk">实际应用效果</span>
+              <p class="bt">三个样例（发票 / 拍歪的表格照片 / 两页 PDF）4 页 7180 token、6 秒跑完，成本不到一分钱；同一份文件再跑 0.5 秒 0 token。自检脚本只拿文档本身该成立的算术关系去查（列数 / 单价 / 合计 / 日期），故意把一行金额改错，一次报出三个 FAIL 并以退出码 1 结束，可以直接当闸门挂在批处理里。</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <p class="codes">
+        <span class="ck">代码</span>
+        <a href="https://github.com/dijundev/multimodal-extract-demo" target="_blank" rel="noopener">GitHub · multimodal-extract-demo ↗</a>
+        <span class="note">CI 跑 3.10 / 3.12，不调模型、不烧 token</span>
+      </p>
+
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">Pillow</span><span class="tag">PyMuPDF</span>
+        <span class="tag">openpyxl</span><span class="tag">pytest</span>
+      </div>
+    </article>
     <!-- ============ 项目 04 ============ -->
     <article class="proj" id="p4">
       <div class="proj-head">
@@ -688,7 +650,7 @@ footer span{margin-left:auto}
           </div>
           <div class="dblock">
             <h5>模型在这里的位置</h5>
-            <p>自然语言 → 页面 DSL 只产出<b>候选</b>，不做任何直接执行；候选经 AST 白名单校验 + 试渲染双重把关，校验失败把错误信息回灌重新生成。模型能力与确定性边界各自负责一段，出问题能定位到是哪一段。</p>
+            <p>自然语言 → 页面 DSL 由模型生成，产出进 AST 白名单校验 + 试渲染双重把关，通过即执行；校验失败把错误信息回灌给模型重新生成。模型负责生成，代码负责把关与落地，出问题能定位到是哪一段。</p>
             <p class="evid">受限用户只能看到其权限范围内的部分数据，且无法用「总数 − 可见明细」反推隐藏部分。</p>
           </div>
         </div>
@@ -706,52 +668,10 @@ footer span{margin-left:auto}
         <span class="tag">MySQL 8.0</span><span class="tag">Redis</span><span class="tag">sqlglot</span><span class="tag">pytest</span>
       </div>
     </article>
-
     <!-- ============ 项目 05 ============ -->
-    <article class="proj" id="p5">
-      <div class="proj-head">
-        <div class="idx">05</div>
-        <div>
-          <div class="badges">
-            <span class="bd">个人项目</span>
-            <span class="bd">2026.11</span>
-            <span class="bd">独立开发</span>
-            <span class="bd done">开源</span>
-          </div>
-          <h3>图片 / PDF → 结构化 JSON 的多模态提取</h3>
-          <div class="brief">
-            <div class="br">
-              <span class="bk">解决什么问题</span>
-              <p class="bt">发票照片、扫描合同要转成表格，人工敲太慢。真正的难点不是「把字读出来」，而是<b>判断「读得对不对」</b>——模型不会报错，错的金额看着和真的一样。</p>
-            </div>
-            <div class="br">
-              <span class="bk">我负责的部分</span>
-              <p class="bt"><b>独立开发</b>：PDF 按页渲染成图与图片压缩、提示词模板、按内容哈希分页缓存、JSON 剥壳、结果自检规则、表格导 Excel，以及 23 条不联网单测与 CI。</p>
-            </div>
-            <div class="br">
-              <span class="bk">实际应用效果</span>
-              <p class="bt">三个样例（发票 / 拍歪的表格照片 / 两页 PDF）4 页 7180 token、6 秒跑完，成本不到一分钱；同一份文件再跑 0.5 秒 0 token。自检脚本只拿文档本身该成立的算术关系去查（列数 / 单价 / 合计 / 日期），故意把一行金额改错，一次报出三个 FAIL 并以退出码 1 结束，可以直接当闸门挂在批处理里。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p class="codes">
-        <span class="ck">代码</span>
-        <a href="https://github.com/dijundev/multimodal-extract-demo" target="_blank" rel="noopener">GitHub · multimodal-extract-demo ↗</a>
-        <span class="note">CI 跑 3.10 / 3.12，不调模型、不烧 token</span>
-      </p>
-
-      <div class="stack">
-        <span class="tag">Python</span><span class="tag">Pillow</span><span class="tag">PyMuPDF</span>
-        <span class="tag">openpyxl</span><span class="tag">pytest</span>
-      </div>
-    </article>
-
-    <!-- ============ 项目 06 ============ -->
     <article class="proj" id="p6">
       <div class="proj-head">
-        <div class="idx">06</div>
+        <div class="idx">05</div>
         <div>
           <div class="badges">
             <span class="bd">个人项目</span>
@@ -814,6 +734,80 @@ footer span{margin-left:auto}
         <span class="tag">openpyxl</span><span class="tag">pytest</span>
       </div>
     </article>
+    <!-- ============ 项目 06 ============ -->
+    <article class="proj" id="p2">
+      <div class="proj-head">
+        <div class="idx">06</div>
+        <div>
+          <div class="badges">
+            <span class="bd">个人项目</span>
+            <span class="bd">2026.10 – 2026.11</span>
+            <span class="bd">独立开发</span>
+            <span class="bd done">仿真环境，非真机</span>
+          </div>
+          <h3>巡检机器人任务执行仿真平台</h3>
+          <div class="brief">
+            <div class="br">
+              <span class="bk">解决什么问题</span>
+              <p class="bt">把自然语言巡检指令翻译成按序、可取消、能恢复的动作序列，用于配电房、机柜区等点位的日常巡检。难点不在「生成一段计划」，而在计划落库前的校验、执行中的进度反馈，以及中断之后怎么续跑。</p>
+            </div>
+            <div class="br">
+              <span class="bk">我负责的部分</span>
+              <p class="bt"><b>独立开发</b>：任务规划与三道校验、按 ROS 2 Action 语义自行实现的动作层（goal / feedback / result / cancel 与终态机）、异常恢复、上位机通信、多传感器告警规则引擎，以及回归用例集。上位机用 FastAPI + WebSocket 下发任务、取消、人工接管与告警确认，控制权互斥；路径规划用 A* + 栅格代价膨胀，二维栅格仿真，非真机。</p>
+            </div>
+            <div class="br">
+              <span class="bk">实际应用效果</span>
+              <p class="bt">40 轮回归 / 84 个导航目标 <b>100% 达成</b>，7 次低电量中断全部续跑；注入 34 个故障告警召回 100%，13 轮无注入误报 0；10 条坏计划（越权 / 未知点位 / 错配 / 地图过期）100% 拦截；52 个 pytest 用例全绿。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mrow">
+        <div class="mcell"><div class="v">84 / 84</div><div class="k">40 轮回归中的导航目标达成数</div></div>
+        <div class="mcell"><div class="v">7 / 7</div><div class="k">低电量中断后全部断点续跑</div></div>
+        <div class="mcell"><div class="v">34 / 34</div><div class="k">注入故障告警召回，13 轮无误报</div></div>
+        <div class="mcell"><div class="v">52 条</div><div class="k">pytest 用例全绿</div></div>
+      </div>
+
+      <details>
+        <summary><span class="chev">▸</span>展开：三个设计要点</summary>
+        <div class="detail">
+          <div class="dblock">
+            <h5>任务规划与三道校验</h5>
+            <p>自然语言先转成结构化巡检计划，落库前必经 JSON Schema、地点白名单、地图 SHA 指纹三道校验；未声明的动作类型一律拒绝，校验失败回灌重生成，重试用完即失败。模型负责生成计划、规则兜底，降级到无模型环境也能离线回归。</p>
+          </div>
+          <div class="dblock">
+            <h5>Action 执行层与异常恢复</h5>
+            <p>按 ROS 2 Action 语义实现目标派发、进度反馈、结果回收与取消，配终态机；串行目标队列 + 单写锁保证单目标执行，每步进度落盘，中断后从断点续跑。电量低于 25% 中止当前目标、回充至 80% 后重排剩余步骤；导航超时、卡死、人工接管三态分别收敛并留痕。</p>
+          </div>
+          <div class="dblock">
+            <h5>调度与上位机</h5>
+            <p>FastAPI + WebSocket 下发任务、取消、人工接管与告警确认，控制权互斥；HTTP 接口统一 ToolRequest / ToolResponse 契约，入参在服务端二次校验；Python AsyncIO 处理事件流，每步进度落盘，中断后从断点续跑。</p>
+          </div>
+          <div class="dblock">
+            <h5>感知与告警</h5>
+            <p>温度 / 湿度 / 气体 / 电压 / 指示灯等多传感器统一采集接口与单位归一；可疑读数降级为 UNKNOWN 并补测。告警按「持续时长 + 滞回 + 去重」判定，规则身份按传感器 / 比较符 / 阈值区分，避免多条规则互相清计时。</p>
+          </div>
+        </div>
+      </details>
+
+      <p class="codes">
+        <span class="ck">在线</span>
+        <a class="live" href="https://dijundev.localhost.cc/replay.html" target="_blank" rel="noopener">▶ 执行回放（一次完整巡检的逐 tick 轨迹）↗</a>
+        <span class="note">不用登录、不用装环境，打开就能看</span>
+      </p>
+      <p class="codes">
+        <span class="ck">代码</span>
+        <a href="https://github.com/dijundev/robot-sim-agent" target="_blank" rel="noopener">GitHub · robot-sim-agent ↗</a>
+        <span class="note">52 个单测 · GitHub Actions 跑 3 个 Python 版本</span>
+      </p>
+
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span>
+        <span class="tag">A* 栅格规划</span><span class="tag">状态机</span><span class="tag">pytest</span>
+      </div>
+    </article>
 
     <!-- AI coding 小条 -->
     <div class="mini">
@@ -822,7 +816,7 @@ footer span{margin-left:auto}
       </div>
       <div>
         <h4>附：AI 辅助交付 · 键锋打字练习站</h4>
-        <p>用 Codex / Cursor 辅助编码，2 小时内从零交付并上线，之后补了指法诊断、单指专项与节奏反馈。现有 8 种练习模式（含输入法中文）、时间 / 词数两种计时、虚拟键盘指法分区与错键热力图、结果复盘与错字重练。AI 产出经复核后合入。</p>
+        <p>用 Codex / Cursor 辅助编码，2 小时内从零交付并上线，之后补了指法诊断、单指专项与节奏反馈。现有 8 种练习模式（含输入法中文）、时间 / 词数两种计时、虚拟键盘指法分区与错键热力图、结果复盘与错字重练。AI 铺初稿，判据我定、逐条复核后合入。</p>
       </div>
       <div class="right">
         <a class="tag live" href="#" data-live="typing">打开站点 →</a>
@@ -838,8 +832,8 @@ footer span{margin-left:auto}
     <p class="sub">从项目里沉淀下来的五条做法。</p>
     <div class="creed">
       <div class="item"><div class="n">01</div><div>
-        <b>模型只做理解与拼装，规则必须落在确定性代码里</b>
-        <p>口径、权限、SQL 结构由语义层与 AST 校验承担，模型输出永远不直接进执行路径。这样出错时能定位到「是理解错了，还是规则没覆盖」。</p>
+        <b>模型做判断，代码守确定性</b>
+        <p>模型负责理解问题、选指标、拼结构、提假设；口径、权限、SQL 结构由语义层与 AST 校验承担，模型输出先过校验再执行。这样出错时能定位到「是理解错了，还是规则没覆盖」——边界划清是为了让模型能放心用，不是少用它。AI 本来就是我的日常工具：写码用 Codex / Cursor，评测用例与文档让模型铺初稿、我逐条复核。</p>
         <p class="evid">落地：指标语义层（12 指标）、sqlglot 七类校验、权限下推最内层 WHERE。</p>
       </div></div>
       <div class="item"><div class="n">02</div><div>
@@ -852,12 +846,12 @@ footer span{margin-left:auto}
       </div></div>
       <div class="item"><div class="n">04</div><div>
         <b>模型提假设，代码做判定</b>
-        <p>归因里让模型决定「下一刀切哪个维度」，但取数、判异常、要不要继续全在代码里，白名单外的提议直接拒绝。模型的价值是缩小搜索空间，不是替系统下结论。</p>
+        <p>归因里由模型提出「下一刀切哪个维度」，取数、判异常、要不要继续交给代码，白名单外的提议退回重提。模型的价值是把搜索空间缩下来，结论交给能加回来、能复核的数字。</p>
         <p class="evid">落地：探索式归因上限三刀、每刀写审计，30 个真值回放定位 18 个；点名的维度 1 刀命中。</p>
       </div></div>
       <div class="item"><div class="n">05</div><div>
         <b>数字能加回来，才算结论</b>
-        <p>各维度贡献加起来必须等于大盘偏离，残差不为零这条结论就不能拿去汇报。所以出报告走固定的四维全扫 + LMDI，而不是让模型自由发挥；探索式那条只用来快速定位和回答开放式提问，不进报告。</p>
+        <p>各维度贡献加起来必须等于大盘偏离，残差不为零这条结论就不能拿去汇报。所以出报告走固定的四维全扫 + LMDI，而不是让模型自由跳维度；探索式那条只用来快速定位和回答开放式提问，不进报告。</p>
         <p class="evid">落地：30 个异动事件残差 0、Top3 命中 80%；探索式三刀内定位 60%、平均 2.6 刀。</p>
       </div></div>
     </div>
@@ -870,8 +864,8 @@ footer span{margin-left:auto}
     <div class="tl">
       <div class="row key">
         <div class="when">2026.10 – 2026.11</div>
-        <div class="what">个人项目：巡检机器人任务执行仿真平台 / Agent 安全评测靶场 / 多模态提取 / 文生图数据集管线</div>
-        <div class="desc">分别解决四件事：把自然语言变成可校验、能恢复的动作序列；把「不可信输入不进执行路径」从 SQL 扩展到 Agent 的工具调用链；「模型说得通但读错了」怎么查出来；训练数据里那些「不报错的脏样本」怎么在进模型之前筛掉。</div>
+        <div class="what">个人项目：Agent 安全评测靶场 / 多模态提取 / 文生图数据集管线 / 巡检机器人仿真平台 / 文生图数据集管线</div>
+        <div class="desc">四件事：靶场把「外部注入的内容不进执行路径」从 SQL 扩展到 Agent 的工具调用链；多模态解决「模型说得通但读错了」怎么查出来；文生图管线在进训练集之前筛掉那些不报错的脏样本；机器人仿真把自然语言变成可校验、能恢复的动作序列。</div>
       </div>
       <div class="row">
         <div class="when">2026.04 – 2026.07</div>
@@ -911,7 +905,7 @@ footer span{margin-left:auto}
       <a class="lk" href="#" data-live="github">GitHub 代码 <b>agent-redteam</b></a>
       <a class="lk" href="#" data-live="gitee">国内镜像 <b>Gitee</b></a>
       <a class="lk" href="#" data-live="dashboard">靶场看板 <b>在线评测结果</b></a>
-      <a class="lk" href="#projects">项目详情 <b>01 – 05</b></a>
+      <a class="lk" href="#projects">项目详情 <b>01 – 06</b></a>
       <a class="lk" href="dijundev-portfolio.pdf" download>作品集 PDF <b>直接下载（10 页）</b></a>
       <a class="lk" href="#" onclick="window.print();return false;">打印本页 <b>存 PDF</b></a>
     </div>
